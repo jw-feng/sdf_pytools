@@ -91,9 +91,10 @@ def copy_props(src, dst):
     """Copy molecule name and SD data tags from src to dst."""
     name = src.GetProp("_Name") if src.HasProp("_Name") else ""
     dst.SetProp("_Name", name)
-    for k, v in src.GetPropsAsDict().items():
-        if not k.startswith("_"):
-            dst.SetProp(k, str(v))
+    # GetProp returns the original text; GetPropsAsDict would convert numeric
+    # strings and change them ("00123" -> "123").
+    for k in src.GetPropNames():
+        dst.SetProp(k, src.GetProp(k))
 
 
 def main():

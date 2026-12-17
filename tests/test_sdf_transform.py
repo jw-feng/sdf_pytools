@@ -159,6 +159,18 @@ def test_sd_properties_preserved(tmp_path):
     assert out_mol.GetProp("series") == "A"
 
 
+@pytest.mark.parametrize("smiles", ["CC(C)(C)OC(=O)NCCC", "CCO"],
+                         ids=["transformed", "unchanged"])
+def test_sd_property_text_unchanged(transform, smiles):
+    """Number-like tag values must keep their exact text."""
+    props = {"ID": "00123", "Batch": "1E5", "Score": "10.10",
+             "Big": "12345678901234567", "Dot": "5."}
+    result, outfile = transform([("m", smiles, props)], "-deprotect_boc")
+    assert result.returncode == 0, result.stderr
+    mol = read_sdf(outfile)[0]
+    assert {k: mol.GetProp(k) for k in mol.GetPropNames()} == props
+
+
 def test_mol_name_preserved(transform):
     """Molecule name (_Name) must carry through even when the structure changes."""
     result, outfile = transform([("my_compound", "CC(C)(C)OC(=O)NCCC")], "-deprotect_boc")
