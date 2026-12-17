@@ -1,0 +1,36 @@
+sdf_tools
+Copyright (C) 2026 JW Feng
+
+sdf_tools is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License version 3 as published by the Free
+Software Foundation. See LICENSE for the full text.
+
+Several tools are Python/RDKit ports of programs from the two projects below.
+They were translated from Java, modified, and changed to use RDKit
+instead of the OpenEye toolkits, in 2026. Neither project's authors endorse or
+are responsible for these versions.
+
+
+autocorrelator
+--------------
+https://github.com/chemalot/autocorrelator
+License: GNU General Public License v3 (see LICENSE)
+
+  src/sdf2tab.py           from autocorrelator.apps.Sdf2Tab
+  src/sdf_sdf_merger.py    from autocorrelator.apps.SdfSdfMerger
+  src/sdf_smarts_grep.py   from autocorrelator.apps.SdfSmartsGrep
+  src/sdf_sorter.py        from autocorrelator.apps.SdfSorter
+  src/sdf_tab_merger.py    from autocorrelator.apps.SdfTabMerger
+  src/sdf_tag_tool.py      from autocorrelator.apps.SdfTagTool
+  src/sdf_transform.py     based on autocorrelator.apps.SdfTransformer
+  src/tab2sdf.py           from autocorrelator.apps.Tab2Sdf
+
+
+chemalot
+--------
+https://github.com/chemalot/chemalot
+Copyright 2008-2015 Genentech Inc.
+License: Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt)
+
+  src/sdf_2d_align.py       from com.genentech.chemistry.tool.sdf2DAlign
+  src/sdf_3d_align.py       from com.genentech.chemistry.tool.align.SDFAlign

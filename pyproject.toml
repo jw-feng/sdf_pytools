@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdf_tools"
+version = "0.1.0"
+description = "Command-line tools for working with SDF files"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
+requires-python = ">=3.10"
+# Dependencies (rdkit and numpy) are installed with conda by install.sh. They
+# are not listed here so pip doesn't try to replace the conda packages with
+# PyPI wheels.
+dependencies = []
+
+[project.scripts]
+sdf_2d_align = "sdf_2d_align:main"
+sdf_3d_align = "sdf_3d_align:main"
+sdf_sdf_merger = "sdf_sdf_merger:main"
+sdf_smarts_grep = "sdf_smarts_grep:main"
+sdf_sorter = "sdf_sorter:main"
+sdf_tab_merger = "sdf_tab_merger:main"
+sdf_tag_tool = "sdf_tag_tool:main"
+sdf_transform = "sdf_transform:main"
+sdf2tab = "sdf2tab:main"
+tab2sdf = "tab2sdf:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = [
+    "sdf_2d_align",
+    "sdf_3d_align",
+    "sdf_sdf_merger",
+    "sdf_smarts_grep",
+    "sdf_sorter",
+    "sdf_tab_merger",
+    "sdf_tag_tool",
+    "sdf_transform",
+    "sdf2tab",
+    "tab2sdf",
+]
