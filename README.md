@@ -25,8 +25,8 @@ are [listed below](#sorting).
 You need [conda](https://docs.conda.io/en/latest/miniconda.html).
 
 ```bash
-git clone https://github.com/jw-feng/sdf_tools.git
-cd sdf_tools
+git clone https://github.com/jw-feng/sdf_pytools.git
+cd sdf_pytools
 ./install.sh --create-env     # new "sdf_tools" env with Python, RDKit, NumPy, and pytest
 conda activate sdf_tools
 ```
