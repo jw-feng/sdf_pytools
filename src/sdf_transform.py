@@ -5,7 +5,12 @@
 # Based on SdfTransformer.java in autocorrelator (GPL-3.0),
 # https://github.com/chemalot/autocorrelator
 # Modified 2026: rewritten in Python with RDKit. See NOTICE.
-"""Apply reaction SMARTS transformations to molecules in an SDF file."""
+"""Apply reaction SMARTS transformations to molecules in an SDF file.
+
+Known issue: each built-in deprotection is a single reaction SMARTS that leaves
+most neighbouring atoms unconstrained, so it also fires on other groups built
+from the same fragment, and on rings containing it. See the README for examples.
+"""
 
 import sys
 import argparse
@@ -103,6 +108,13 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Available -deprotect_<name> values:\n" + "\n".join(
             f"  {name:20s}  {desc}" for name, (desc, _) in DEPROTECTIONS.items()
+        ) + (
+            "\n\nWARNING: these patterns match more than their name says. Each is one\n"
+            "reaction SMARTS with most neighbouring atoms unconstrained, so it also\n"
+            "fires on other groups built from the same fragment (tms_ether strips TBS\n"
+            "and TIPS; bn_ether strips benzyl esters; the ester flags cleave the\n"
+            "matching carbamates) and on rings containing it, which can leave a\n"
+            "fragment of the molecule. Check the output. See the README for examples."
         ),
     )
 

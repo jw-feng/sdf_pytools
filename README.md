@@ -144,6 +144,30 @@ sdf_transform -in mols.sdf -out methoxy.sdf -rxn_smarts '[c:1][OH:2]>>[c:1][O:2]
 Reactions are repeated until nothing changes, so avoid a reaction whose product
 can react again without end.
 
+**The built-in deprotections match more than their name says.** Each one is a
+single reaction SMARTS that leaves most neighbouring atoms unconstrained, so it
+also fires on other groups that contain the same fragment. Check the output
+before trusting it, and prefer `-rxn_smarts` with a pattern you have verified.
+Examples, all from the current version:
+
+| Flag | Input | Gives | Should be |
+|---|---|---|---|
+| `-deprotect_tms_ether` | `CCO[Si](C)(C)C(C)(C)C` (TBS ether) | `CCO` | unchanged |
+| `-deprotect_bn_ether` | `CC(=O)OCc1ccccc1` (Bn ester) | `CC(=O)O` | unchanged |
+| `-deprotect_tbu_ester` | `CCNC(=O)OC(C)(C)C` (Boc carbamate) | `CCNC(=O)O` | unchanged |
+| `-deprotect_ac_amide` | `CC(=O)NC(C)C(=O)O` (N-acetyl alanine) | `CC(N)C(=O)O` | unchanged |
+| `-deprotect_bn_ether` | `O=C1OCc2ccccc12` (phthalide) | `O=CO` | unchanged |
+| `-deprotect_mom_ether` | `C1OCC2CCCCC2O1` (cyclic acetal) | `CCCCCCO` | unchanged |
+
+The first four cleave a different group that shares the fragment: `tms_ether`
+also strips TBS and TIPS, `bn_ether` also strips PMB ethers and benzyl esters,
+the ester flags also cleave the matching carbamates, and `ac_amide` cleaves any
+acetamide, including a peptide-like one. The last two match a ring and open it,
+which can leave a fragment of the original molecule.
+
+Substituents are not checked either, so `-deprotect_bn_ether` turns the
+1-phenylethyl ether `CCOC(C)c1ccccc1` into `CCO`.
+
 ### Aligning
 
 `-templates` takes an SDF file or a SMARTS pattern:
