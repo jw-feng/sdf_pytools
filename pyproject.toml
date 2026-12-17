@@ -10,10 +10,13 @@ readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
 requires-python = ">=3.10"
-# Dependencies (rdkit and numpy) are installed with conda by install.sh. They
-# are not listed here so pip doesn't try to replace the conda packages with
-# PyPI wheels.
-dependencies = []
+# install.sh installs these with conda; pip leaves the conda packages alone
+# because they already satisfy the requirement. Developed against the RDKit
+# version pinned in install.sh; older versions are untested.
+dependencies = [
+    "rdkit",
+    "numpy",
+]
 
 [project.scripts]
 sdf_2d_align = "sdf_2d_align:main"
