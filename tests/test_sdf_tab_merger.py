@@ -3,6 +3,7 @@
 import subprocess
 import sys
 
+import pytest
 from rdkit import Chem
 
 from conftest import TAB_MERGER_SCRIPT, _write_sdf
@@ -141,6 +142,18 @@ def test_spaces_around_tabs_trimmed(tmp_path):
     tab = " ID \t val \nA \t 7\n"
     _, mols = _run(tmp_path, MOLS[:1], tab, "-mergeTag", "ID", "-mergeCol", "ID")
     assert _summary(mols, "val") == [("m1", "7")]
+
+
+@pytest.mark.parametrize("sep", ["\t", ","], ids=["tab", "csv"])
+def test_blank_first_header_keeps_columns_aligned(tmp_path, sep):
+    """A table with an unnamed index column (as pandas writes) merges correctly."""
+    table = "\tID\tval\n0\tA\t7\n1\tB\t8\n".replace("\t", sep)
+    result, mols = _run(tmp_path, MOLS[:2], table,
+                        "-mergeTag", "ID", "-mergeCol", "ID", "-sep", sep)
+    assert result.returncode == 0, result.stderr
+    assert _summary(mols, "ID", "val") == [("m1", "A", "7"), ("m2", "B", "8")]
+    assert set(mols[0].GetPropNames()) == {"ID", "val"}
+    assert "skipping column(s) with no header: 1" in result.stderr
 
 
 def test_unsanitizable_record_passes_through(tmp_path):

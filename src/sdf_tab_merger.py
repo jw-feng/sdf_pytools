@@ -17,6 +17,7 @@ Use '.sdf' as -sdf to read from stdin; '-' as -tab to read from stdin;
 '.sdf' as -out to write to stdout.
 
 The first line of the tab file is a header; its column names become new SD tags.
+Columns with a blank header are skipped.
 
 -mergeTag        Tag in the SDF used to identify records to merge ('title' for
                  the molecule name).
@@ -69,7 +70,9 @@ def _read_rows(fh, sep):
         line = fh.readline()
         if not line:
             return
-        yield TAB_SPLIT.split(line.strip())
+        # Strip only spaces and the line ending: a leading tab is a blank first
+        # header, and dropping it would shift every column.
+        yield TAB_SPLIT.split(line.strip(" \r\n"))
         for line in fh:
             line = line.rstrip("\r\n")
             if not line:
@@ -117,6 +120,12 @@ def _is_template(mol, template_tag, template_value):
 
 
 def _merge(args, headers, entries, template_tag, template_value):
+    # A column without a name can't become an SD tag.
+    blank_cols = [i + 1 for i, h in enumerate(headers) if not h and h != args.merge_col]
+    if blank_cols and not args.quiet:
+        print(f"Warning: skipping column(s) with no header: {', '.join(map(str, blank_cols))}",
+              file=sys.stderr)
+
     writer = SDWriter(sys.stdout if args.out == ".sdf" else args.out)
     writer.SetKekulize(False)  # unsanitized input: write bonds as read
 
@@ -174,7 +183,7 @@ def _merge(args, headers, entries, template_tag, template_value):
         for out_idx, tab_values in enumerate(out_list):
             mol_copy = Chem.Mol(mol)
             for i, header in enumerate(headers):
-                if header == args.merge_col:
+                if not header or header == args.merge_col:
                     continue
                 if len(tab_values) <= i or not tab_values[i]:
                     if args.add_empty_values:
