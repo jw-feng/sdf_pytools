@@ -155,7 +155,7 @@ def main():
             continue
 
         if args.makeHExplicit:
-            mol = Chem.AddHs(mol)
+            mol = Chem.AddHs(mol, addCoords=True)
         elif args.makeHImplicit:
             mol = Chem.RemoveHs(mol)
 

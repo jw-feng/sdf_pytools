@@ -194,6 +194,21 @@ def test_make_h_explicit_does_not_block_reaction(transform):
     assert Chem.MolToSmiles(m) == canonical("CCCN")
 
 
+def test_make_h_explicit_gives_hydrogens_coordinates(transform):
+    """Added hydrogens must be placed next to their heavy atom, not at the origin."""
+    result, outfile = transform([("ethanol", "CCO")], "-makeHExplicit", "-deprotect_boc")
+    mols = list(Chem.SDMolSupplier(str(outfile), removeHs=False))
+    assert result.returncode == 0, result.stderr
+    mol = mols[0]
+    conf = mol.GetConformer()
+    h_atoms = [a for a in mol.GetAtoms() if a.GetAtomicNum() == 1]
+    assert len(h_atoms) == 6
+    for atom in h_atoms:
+        parent = atom.GetNeighbors()[0].GetIdx()
+        dist = conf.GetAtomPosition(atom.GetIdx()).Distance(conf.GetAtomPosition(parent))
+        assert 0.8 < dist < 1.3
+
+
 def test_make_h_implicit_does_not_block_reaction(transform):
     """-makeHImplicit: deprotection should still succeed."""
     result, outfile = transform(

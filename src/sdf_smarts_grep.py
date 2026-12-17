@@ -74,7 +74,7 @@ def main():
         count += 1
 
         if args.make_h_explicit:
-            mol = Chem.AddHs(mol)
+            mol = Chem.AddHs(mol, addCoords=True)
         elif args.make_h_implicit:
             mol = Chem.RemoveAllHs(mol)
 
