@@ -1,4 +1,4 @@
-# sdf_tools
+# sdf_pytools
 
 Command-line tools for working with SDF files, built on [RDKit](https://www.rdkit.org/).
 Each tool does one job: convert, filter, sort, merge, edit tags, transform, or
@@ -27,8 +27,8 @@ You need [conda](https://docs.conda.io/en/latest/miniconda.html).
 ```bash
 git clone https://github.com/jw-feng/sdf_pytools.git
 cd sdf_pytools
-./install.sh --create-env     # new "sdf_tools" env with Python, RDKit, NumPy, and pytest
-conda activate sdf_tools
+./install.sh --create-env     # new "sdf_pytools" env with Python, RDKit, NumPy, and pytest
+conda activate sdf_pytools
 ```
 
 To use an environment you already have:
@@ -175,7 +175,7 @@ python -m pytest tests
 
 ## License and credits
 
-sdf_tools is licensed under the [GNU General Public License v3.0](LICENSE).
+sdf_pytools is licensed under the [GNU General Public License v3.0](LICENSE).
 
 The tools are Python/RDKit versions of programs from two open-source projects
 that use the OpenEye toolkits:

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# install.sh — set up a conda environment for sdf_tools.
+# install.sh — set up a conda environment for sdf_pytools.
 #
 # Usage:
 #   ./install.sh [TARGET] [OPTIONS]
 #
-# Target (pick at most one; default is the env named "sdf_tools"):
+# Target (pick at most one; default is the env named "sdf_pytools"):
 #   --env NAME      Use the conda env called NAME
 #   --prefix PATH   Use the conda env at PATH
 #   --current       Use the active conda env ($CONDA_PREFIX)
@@ -13,14 +13,14 @@
 # Options:
 #   (none)          Print the target env's status and exit
 #   --create-env    Create the env with Python 3.12, RDKit 2026.03.3, numpy, and pytest,
-#                   then install the sdf_tools commands
+#                   then install the sdf_pytools commands
 #   --core          Install RDKit, numpy, and pytest into an existing env, then install
-#                   the sdf_tools commands
-#   --tools         Install only the sdf_tools commands (pip install -e .) into the env
+#                   the sdf_pytools commands
+#   --tools         Install only the sdf_pytools commands (pip install -e .) into the env
 #   --pin-rdkit     With --core, replace an existing RDKit with version 2026.03.3
 #
 # Examples:
-#   ./install.sh --create-env                # new "sdf_tools" env
+#   ./install.sh --create-env                # new "sdf_pytools" env
 #   ./install.sh --env myenv --core          # add to an existing env
 #   ./install.sh --current --core            # add to the active env
 #   ./install.sh --env myenv --tools         # just put the commands in myenv's bin/
@@ -30,7 +30,7 @@
 
 set -euo pipefail
 
-DEFAULT_ENV_NAME="sdf_tools"
+DEFAULT_ENV_NAME="sdf_pytools"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 PYTHON_VERSION="3.12"
 RDKIT_VERSION="2026.03.3"
@@ -168,7 +168,7 @@ announce_target() {
 # ── status ────────────────────────────────────────────────────────────────────
 
 status_check() {
-    echo "=== sdf_tools environment status ==="
+    echo "=== sdf_pytools environment status ==="
 
     if ! env_exists; then
         local t
@@ -183,9 +183,9 @@ status_check() {
     py_ver="$(env_python_version)"
     echo "  Conda env: $ENV_PREFIX  (Python $py_ver)"
     if [[ -x "$ENV_PREFIX/bin/sdf_sorter" ]]; then
-        echo "  sdf_tools commands: installed"
+        echo "  sdf_pytools commands: installed"
     else
-        echo "  sdf_tools commands: NOT INSTALLED  (./install.sh$(target_flag_hint) --tools)"
+        echo "  sdf_pytools commands: NOT INSTALLED  (./install.sh$(target_flag_hint) --tools)"
     fi
     echo ""
     local rdkit_ver
@@ -235,7 +235,7 @@ install_core() {
         if [[ $PIN_RDKIT -eq 1 ]]; then
             echo "Replacing RDKit $have with $RDKIT_VERSION (--pin-rdkit)."
         else
-            echo "WARNING: env has RDKit $have; sdf_tools is tested with $RDKIT_VERSION."
+            echo "WARNING: env has RDKit $have; sdf_pytools is tested with $RDKIT_VERSION."
             echo "         Keeping $have. Pass --pin-rdkit to replace it."
             rdkit_spec="rdkit"
         fi
@@ -249,9 +249,9 @@ install_tools() {
     # Editable install: the commands in the env's bin/ run the scripts in src/.
     require_env
     ensure_pip
-    echo "Installing sdf_tools commands (pip install -e $REPO_DIR) ..."
+    echo "Installing sdf_pytools commands (pip install -e $REPO_DIR) ..."
     pip_in_env install -e "$REPO_DIR"
-    echo "sdf_tools commands installed in $ENV_PREFIX/bin"
+    echo "sdf_pytools commands installed in $ENV_PREFIX/bin"
 }
 
 # ── main ──────────────────────────────────────────────────────────────────────
