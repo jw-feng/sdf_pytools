@@ -110,6 +110,20 @@ def test_make_h_explicit_does_not_break_match(tmp_path):
     assert mols[0].GetProp("_Name") == "ethanol"
 
 
+def test_make_h_explicit_gives_hydrogens_coordinates(tmp_path):
+    """Added hydrogens must be placed next to their heavy atom, not at the origin."""
+    result, mols = _run_grep(tmp_path, [("ethanol", "CCO")], "-makeHExplicit", "O")
+    assert result.returncode == 0, result.stderr
+    mol = mols[0]
+    conf = mol.GetConformer()
+    h_atoms = [a for a in mol.GetAtoms() if a.GetAtomicNum() == 1]
+    assert len(h_atoms) == 6
+    for atom in h_atoms:
+        parent = atom.GetNeighbors()[0].GetIdx()
+        dist = conf.GetAtomPosition(atom.GetIdx()).Distance(conf.GetAtomPosition(parent))
+        assert 0.8 < dist < 1.3
+
+
 def test_make_h_implicit_does_not_break_match(tmp_path):
     """-makeHImplicit: basic substructure match still works."""
     result, mols = _run_grep(tmp_path, [
